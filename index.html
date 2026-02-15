@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cozy Cat Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-container">
+        
+        <main class="calc-card">
+            <nav class="tab-bar">
+                <button class="tab-btn active" onclick="switchTab('calc')">Calc</button>
+                <button class="tab-btn" onclick="switchTab('unit')">Unit</button>
+                <button class="tab-btn" onclick="switchTab('history')">History</button>
+                <button class="tab-btn" onclick="switchTab('notes')">Notes</button>
+            </nav>
+
+            <div class="display-container">
+                <div id="expression" class="expression-view"></div>
+                <div id="main-display" class="result-view">0</div>
+            </div>
+
+            <section id="tab-calc" class="tab-content active">
+                <div class="keypad">
+                    <button class="btn sci" onclick="appendFunc('Math.sin(')">sin</button>
+                    <button class="btn sci" onclick="appendFunc('Math.cos(')">cos</button>
+                    <button class="btn sci" onclick="appendFunc('Math.log10(')">log</button>
+                    <button class="btn sci" onclick="appendFunc('Math.sqrt(')">sqrt</button>
+                    <button class="btn sci" onclick="appendNum('(')">(</button>
+<button class="btn sci" onclick="appendNum(')')">)</button>
+                    <button class="btn op" onclick="backspace()">DEL</button>
+
+                    <button class="btn num" onclick="appendNum('7')">7</button>
+                    <button class="btn num" onclick="appendNum('8')">8</button>
+                    <button class="btn num" onclick="appendNum('9')">9</button>
+                    <button class="btn op" onclick="appendNum('/')">÷</button>
+                    
+                    <button class="btn num" onclick="appendNum('4')">4</button>
+                    <button class="btn num" onclick="appendNum('5')">5</button>
+                    <button class="btn num" onclick="appendNum('6')">6</button>
+                    <button class="btn op" onclick="appendNum('*')">×</button>
+                    
+                    <button class="btn num" onclick="appendNum('1')">1</button>
+                    <button class="btn num" onclick="appendNum('2')">2</button>
+                    <button class="btn num" onclick="appendNum('3')">3</button>
+                    <button class="btn op" onclick="appendNum('-')">-</button>
+                    
+                    <button class="btn clear" onclick="clearAll()">AC</button>
+                    <button class="btn num" onclick="appendNum('0')">0</button>
+                    <button class="btn num" onclick="appendNum('.')">.</button>
+                    <button class="btn equals" onclick="calculate()">=</button>
+                    <button class="btn op" onclick="appendNum('+')">+</button>
+                </div>
+                <button class="btn-save" onclick="saveWithNote()">Save to Notes</button>
+            </section>
+
+            <section id="tab-unit" class="tab-content">
+                <div class="unit-converter">
+                    <input class="input" type="number" id="unit-input" placeholder="Enter value">
+                    <select id="unit-type">
+    <option value="m-km">Meters to KM</option>
+    <option value="km-m">KM to Meters</option>
+    <option value="ft-m">Feet to Meters</option>
+    <option value="km-mi">KM to Miles</option>
+    
+    <option value="g-kg">Grams to KG</option>
+    <option value="kg-g">KG to Grams</option>
+    <option value="kg-lb">KG to Lbs</option>
+    
+    <option value="c-f">Celsius to Fahrenheit</option>
+    <option value="f-c">Fahrenheit to Celsius</option>
+</select>
+                    <button class="btn-convert" onclick="convertUnits()">Convert</button>
+                    <div id="unit-result" class="unit-res">Result: --</div>
+                </div>
+            </section>
+
+            <section id="tab-history" class="tab-content">
+                <div class="controls">
+                    <button onclick="sortHistory('asc')">Sort Asc ↑</button>
+                    <button onclick="sortHistory('desc')">Sort Desc ↓</button>
+                </div>
+                <ul id="history-list" class="list-container"></ul>
+            </section>
+
+            <section id="tab-notes" class="tab-content">
+                <ul id="notes-list" class="list-container"></ul>
+            </section>
+<section id="tab-arrange" class="tab-content">
+    <div class="arrange-container">
+        <textarea id="arrange-input" placeholder="Enter numbers separated by commas (e.g., 5, 2, 10, 1)"></textarea>
+        <div class="controls">
+            <button class="btn-sort" onclick="sortNumbers('asc')">Sort Asc ↑</button>
+            <button class="btn-sort" onclick="sortNumbers('desc')">Sort Desc ↓</button>
+        </div>
+        <div id="arrange-result" class="list-container"></div>
+    </div>
+</section>
+        </main>
+
+        <div class="cat-illustration"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
